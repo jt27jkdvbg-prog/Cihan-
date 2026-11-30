@@ -1521,16 +1521,6 @@ jobs:
             --output output/final-film.mp4 \
             --work-dir .work/audio
       - name: MuseTalk giriş paketini hazırla
-      - name: Final MP4 ses, görüntü ve altyazı kalite kontrolü
-        if: ${{ inputs.run_mode == 'production' && inputs.project_json != '' }}
-        run: |
-          set -euo pipefail
-
-          python ultimate_film_studio.py final-check \
-            --video output/final-film.mp4 \
-            --subtitles output/final-film.srt \
-            --project .work/project.json \
-            --report output/ultimate_quality_report.json
         if: ${{ inputs.run_mode == 'production' && inputs.project_json != '' }}
         run: |
           set -euo pipefail
@@ -1542,6 +1532,18 @@ jobs:
 
           test -s output/musetalk_input.zip
           echo "MuseTalk giriş paketi hazır."
+
+      - name: Final MP4 ses, görüntü ve altyazı kalite kontrolü
+        if: ${{ inputs.run_mode == 'production' && inputs.project_json != '' }}
+        run: |
+          set -euo pipefail
+
+          python ultimate_film_studio.py final-check \
+            --video output/final-film.mp4 \
+            --subtitles output/final-film.srt \
+            --project .work/project.json \
+            --report output/ultimate_quality_report.json
+      
       - name: Film ve performans raporunu sakla
         if: ${{ inputs.run_mode == 'production' }}
         uses: actions/upload-artifact@v4
