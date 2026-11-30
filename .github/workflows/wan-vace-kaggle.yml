@@ -30,10 +30,9 @@ on:
         default: cinematic realistic
 
   workflow_dispatch:
-    inputs:
-      proje_json :
-        açıklama : "Standart film projesi JSON (öncelikli yöntem)"
-        gerekli : yanlış
+         project_json:
+        description: "Standart film projesi JSON (öncelikli yöntem)"
+        required: false
         type: string
       run_mode:
         description: "Çalıştırma modu"
