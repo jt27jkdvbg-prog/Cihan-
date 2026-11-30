@@ -29,8 +29,9 @@ on:
         type: string
         default: cinematic realistic
 
-  workflow_dispatch:
-         project_json:
+       workflow_dispatch:
+    inputs:
+      project_json:
         description: "Standart film projesi JSON (öncelikli yöntem)"
         required: false
         type: string
